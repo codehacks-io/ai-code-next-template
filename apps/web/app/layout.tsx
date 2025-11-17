@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Next.js AI Template",
-  description: "A minimal Next.js template optimized for AI-driven development",
+  title: "AI Code Next Template",
+  description: "A beautiful monorepo template with Next.js, pnpm workspaces, and shared component libraries",
 };
 
 export default function RootLayout({

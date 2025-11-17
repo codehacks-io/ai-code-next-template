@@ -1,0 +1,24 @@
+{
+  "name": "ai-code-next-template",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @repo/web dev",
+    "build": "pnpm --recursive --stream build",
+    "build:packages": "pnpm --filter './packages/*' --stream build",
+    "build:web": "pnpm --filter @repo/web build",
+    "start": "pnpm --filter @repo/web start",
+    "lint": "pnpm --filter @repo/web lint",
+    "test:e2e": "pnpm --filter @repo/web test:e2e",
+    "test:e2e:headless": "pnpm --filter @repo/web test:e2e:headless",
+    "clean": "pnpm --recursive --parallel clean && rm -rf node_modules apps/*/node_modules packages/*/node_modules"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
