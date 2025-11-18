@@ -1,0 +1,20 @@
+{
+  "Global": {
+    "siteName": "Template Site"
+  },
+  "LanguageSwitcher": {
+    "english": "Inglés",
+    "spanish": "Español"
+  },
+  "HomePage": {
+    "title": "Construye Aplicaciones\nWeb Increíbles",
+    "subtitle": "Una plantilla simple de Next.js",
+    "ctaPrimary": "Comenzar",
+    "ctaSecondary": "Saber Más"
+  },
+  "MetadataHomePage": {
+    "title": "Template Site",
+    "description": "Una plantilla simple de Next.js",
+    "ogImageAlt": "Template Site"
+  }
+}
