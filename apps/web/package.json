@@ -12,7 +12,6 @@
   "dependencies": {
     "@next/third-parties": "^16.0.2",
     "@template/core": "workspace:*",
-    "@template/ui": "workspace:*",
     "lucide-react": "^0.552.0",
     "next": "16.0.1",
     "next-intl": "^4.5.0",
