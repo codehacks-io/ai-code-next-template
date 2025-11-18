@@ -1,121 +1,57 @@
 # Next.js CodeHacks Template
 
-A production-ready Next.js template with everything you need to ship fast.
+Production-ready Next.js 16 template with i18n, analytics, and monorepo structure.
 
-## Features
+## Stack
 
-- ✅ **Next.js 16** with App Router
-- ✅ **TypeScript** strict mode
-- ✅ **Tailwind CSS v4** for styling
-- ✅ **Monorepo** structure with pnpm workspaces
-- ✅ **Internationalization** (i18n) with next-intl (English & Spanish)
-- ✅ **Google Analytics 4** & **Google Tag Manager** integration
-- ✅ **Version label** component for easy debugging
-- ✅ **Image localization** examples
-- ✅ **OG tags** localization for social sharing
-- ✅ **Dark mode** support
-- ✅ **Responsive** design
-- ✅ **SEO** optimized
+- Next.js 16 (App Router) + TypeScript (strict)
+- Tailwind CSS v4 + Dark mode
+- next-intl (i18n: en, es)
+- GTM + GA4 ready
+- pnpm workspaces
 
-## Project Structure
-
-```
-.next-js-codehacks-template/
-├── apps/
-│   └── web/                    # Main Next.js application
-│       ├── app/                # App Router
-│       ├── components/         # React components
-│       ├── lib/                # Utilities
-│       ├── i18n/               # Internationalization
-│       └── public/             # Static assets
-├── packages/
-│   ├── core/                   # Shared utilities
-│   └── ui/                     # Shared UI components
-└── package.json                # Root package.json
-```
-
-## Getting Started
-
-### 1. Install Dependencies
+## Quick Start
 
 ```bash
 pnpm install
-```
-
-### 2. Set Up Environment Variables
-
-Copy the development environment file and configure:
-
-```bash
 cd apps/web
 cp .env.development.example .env.development
-```
-
-Edit `.env.development` and set:
-- `NEXT_PUBLIC_BASE_URL`: Your site URL
-- `NEXT_PUBLIC_GTM_ID`: Your Google Tag Manager ID (optional)
-
-### 3. Run Development Server
-
-```bash
+# Edit .env.development (set NEXT_PUBLIC_BASE_URL, optionally NEXT_PUBLIC_GTM_ID)
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Structure
 
-### 4. Build for Production
+```
+apps/web/          # Main app
+├── app/[locale]/  # Localized routes
+├── components/    # React components
+├── i18n/          # Translations (en.json, es.json)
+├── lib/           # Utilities
+└── public/images/[locale]/ # Localized images
 
-```bash
-pnpm build
+packages/
+├── core/          # Shared utils
 ```
 
-## Internationalization (i18n)
+## Key Features
 
-This template includes bilingual support (English & Spanish) using `next-intl`.
+**i18n**: Locale-based routing (`/` = en, `/es` = es). Add languages in `i18n/routing.ts` and `i18n/messages/{locale}.json`. Images per locale in `public/images/{locale}/`.
 
-### Adding a New Language
+**Analytics**: GTM/GA4 via `Analytics.tsx`. Events tracked in `lib/analytics.ts`. Set `NEXT_PUBLIC_GTM_ID` in env.
 
-1. Add the locale to `apps/web/i18n/routing.ts`
-2. Create translation file: `apps/web/i18n/messages/{locale}.json`
-3. Add localized images to `apps/web/public/images/{locale}/`
+**Monorepo**: Import shared code: `@template/core` (utils).
 
-### Translation Files
+**Version Label**: Shows version + environment. Auto-generated from `package.json`.
 
-Located in `apps/web/i18n/messages/`:
-- `en.json` - English translations
-- `es.json` - Spanish translations
+## Commands
 
-## Google Analytics Setup
-
-See `apps/web/ANALYTICS_SETUP_GUIDE.md` for detailed instructions on setting up GA4 and GTM.
-
-## Customization
-
-### Change Colors
-
-Edit `apps/web/app/globals.css` to customize your color scheme.
-
-### Add Pages
-
-Create new routes in `apps/web/app/[locale]/your-page/page.tsx`
-
-### Add Components
-
-- Shared components: `packages/ui/src/components/`
-- App-specific components: `apps/web/components/`
-
-### Add Utilities
-
-- Shared utilities: `packages/core/src/`
-- App-specific utilities: `apps/web/lib/`
+```bash
+pnpm dev          # Start dev server
+pnpm build        # Build for production
+pnpm start        # Start production server
+```
 
 ## Deployment
 
-This template is ready to deploy to:
-- **Vercel** (recommended)
-- **Netlify**
-- **Cloudflare Workers** (see `apps/web` for configuration)
-
-## License
-
-MIT
+Deploy to Vercel, Netlify, or Cloudflare Workers. Configure env vars in platform settings.
